@@ -1,0 +1,81 @@
+<main>
+  <!-- ======= Portada ======= -->
+  <header class="hero">
+    <div class="frame">
+      <app-flourish kind="corner" class="c-tl" />
+      <app-flourish kind="corner" class="c-tr" />
+      <app-flourish kind="corner" class="c-bl" />
+      <app-flourish kind="corner" class="c-br" />
+
+      <div class="hero__inner reveal">
+        <p class="monogram">{{ event().couple.initials }}</p>
+        <p class="caps date">{{ event().date_label }}</p>
+
+        <h1 class="script title">Save <span>the</span> Date</h1>
+
+        <app-flourish kind="divider" />
+
+        <p class="lead">Nos casamos y queremos que estés con nosotros.<br />Reserva el día: la invitación formal llegará más adelante.</p>
+
+        <app-countdown [target]="event().date" />
+
+        <div class="actions">
+          <a class="btn btn--solid" [href]="googleUrl()" target="_blank" rel="noopener">Añadir a Google Calendar</a>
+          <button type="button" class="btn" (click)="addToCalendar()">Descargar .ics</button>
+        </div>
+      </div>
+    </div>
+    <a href="#invitacion" class="scroll-hint" aria-label="Ver la invitación">
+      <span></span>
+    </a>
+  </header>
+
+  <!-- ======= Invitación ======= -->
+  <section id="invitacion" class="section">
+    <p class="caps eyebrow">Nuestra invitación</p>
+    <h2 class="script">Guarda la fecha</h2>
+    <figure class="card-image">
+      <img src="invitacion.png" width="390" height="554" alt="Save the Date de {{ event().couple.names }}: {{ event().date_label }}, {{ event().venues[0].name }} y {{ event().venues[1].name }}." loading="lazy" />
+    </figure>
+    <a class="link" href="invitacion.png" download="save-the-date.png">Descargar imagen</a>
+  </section>
+
+  <!-- ======= Dónde ======= -->
+  <section class="section section--tint">
+    <p class="caps eyebrow">{{ shortDate() }}</p>
+    <h2 class="script">Dónde</h2>
+    <div class="venues">
+      @for (v of event().venues; track v.type) {
+        <article class="venue">
+          <span class="venue__icon" aria-hidden="true">
+            @if (v.type === 'ceremony') {
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M24 4v8M20 8h8M12 44V24l12-10 12 10v20M8 44h32M20 44v-8a4 4 0 0 1 8 0v8"/></svg>
+            } @else {
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M14 6h10l-1 12a4 4 0 0 1-8 0zM19 22v18M13 40h12M30 6v34M30 6c6 2 7 10 0 14"/></svg>
+            }
+          </span>
+          <p class="caps venue__title">{{ v.title }}</p>
+          <h3 class="venue__name">{{ v.name }}</h3>
+          <p class="venue__time">{{ v.time ? v.time + ' h' : 'Hora por confirmar' }}</p>
+          <a class="link" [href]="mapsUrl(v.maps_query)" target="_blank" rel="noopener">Cómo llegar</a>
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- ======= Respuesta ======= -->
+  @if (event().rsvp_open) {
+    <section id="rsvp" class="section">
+      <p class="caps eyebrow">Cuéntanos</p>
+      <h2 class="script">¿Nos acompañarás?</h2>
+      <p class="lead narrow">Aún queda mucho, pero nos ayudaría saber si podemos contar contigo.</p>
+      <app-rsvp-form />
+    </section>
+  }
+
+  <footer class="footer">
+    <app-flourish kind="divider" />
+    <p class="monogram monogram--small">{{ event().couple.initials }}</p>
+    <p class="caps">{{ shortDate() }}</p>
+  </footer>
+</main>

@@ -1,0 +1,68 @@
+@if (status() === 'sent') {
+  <div class="rsvp-thanks" role="status">
+    <p class="script">¡Gracias!</p>
+    @switch (sentAttending()) {
+      @case ('yes') { <p>Nos hace muchísima ilusión. Te esperamos el gran día.</p> }
+      @case ('maybe') { <p>Gracias por avisarnos. Cuando lo sepas, vuelve a contárnoslo.</p> }
+      @case ('no') { <p>Te echaremos de menos. ¡Gracias por decírnoslo!</p> }
+    }
+    <button type="button" class="link" (click)="reset()">Enviar otra respuesta</button>
+  </div>
+} @else {
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="rsvp">
+    <fieldset class="choices">
+      <legend class="sr-only">¿Podrás venir?</legend>
+      @for (o of options; track o.value) {
+        <label class="choice" [class.is-active]="form.controls.attending.value === o.value">
+          <input type="radio" formControlName="attending" [value]="o.value" />
+          <span>{{ o.label }}</span>
+        </label>
+      }
+    </fieldset>
+
+    <div class="field" [class.has-error]="invalid('name')">
+      <label for="name">Nombre y apellidos</label>
+      <input id="name" type="text" formControlName="name" autocomplete="name" />
+      @if (invalid('name')) {
+        <small>{{ serverErrors()['name'] ?? 'Dinos tu nombre.' }}</small>
+      }
+    </div>
+
+    <div class="row">
+      <div class="field" [class.has-error]="invalid('email')">
+        <label for="email">Email <em>(opcional)</em></label>
+        <input id="email" type="email" formControlName="email" autocomplete="email" />
+        @if (invalid('email')) {
+          <small>{{ serverErrors()['email'] ?? 'El email no parece válido.' }}</small>
+        }
+      </div>
+
+      @if (form.controls.attending.value !== 'no') {
+        <div class="field field--short" [class.has-error]="invalid('guests')">
+          <label for="guests">Personas</label>
+          <select id="guests" formControlName="guests">
+            @for (n of [1, 2, 3, 4, 5, 6]; track n) {
+              <option [ngValue]="n">{{ n }}</option>
+            }
+          </select>
+        </div>
+      }
+    </div>
+
+    <div class="field" [class.has-error]="invalid('message')">
+      <label for="message">Un mensaje para los novios <em>(opcional)</em></label>
+      <textarea id="message" rows="3" formControlName="message"></textarea>
+    </div>
+
+    <!-- honeypot -->
+    <input class="hp" type="text" formControlName="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+    @if (error()) {
+      <p class="form-error" role="alert">{{ error() }}</p>
+    }
+
+    <button type="submit" class="btn btn--solid" [disabled]="status() === 'sending'">
+      {{ status() === 'sending' ? 'Enviando…' : 'Enviar respuesta' }}
+    </button>
+  </form>
+}
