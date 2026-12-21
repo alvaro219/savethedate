@@ -38,6 +38,24 @@ select * from save_the_date_rsvps order by created_at desc;
 select * from save_the_date_summary;
 ```
 
+
+## Panel de respuestas (`/admin`)
+
+https://alvaro219.github.io/savethedate/admin: recuento (vienen / quizás / no), lista con búsqueda y filtros,
+exportar a CSV (para Excel) y borrar respuestas. Se entra con un usuario de Supabase Auth que esté en la lista
+de administradores.
+
+Configuración (una sola vez):
+
+1. Ejecuta [`supabase/migrations/20261221_save_the_date_admin.sql`](supabase/migrations/20261221_save_the_date_admin.sql) en el SQL Editor.
+2. **Authentication → Users → Add user → Create new user**: tu email y una contraseña, con *Auto Confirm User* marcado.
+3. Da acceso a ese email:
+   ```sql
+   insert into public.save_the_date_admins (email) values ('tu-email@ejemplo.com');
+   ```
+4. Recomendado: **Authentication → Sign In / Providers → desactiva "Allow new users to sign up"**, para que nadie más pueda crear cuentas.
+   (Aunque las creen, no verían nada: solo los emails de `save_the_date_admins` pueden leer respuestas.)
+
 ## 2. Frontend (Angular)
 
 ```bash

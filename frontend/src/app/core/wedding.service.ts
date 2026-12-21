@@ -1,5 +1,5 @@
-import { Injectable, signal } from '@angular/core';
-import type { SupabaseClient } from '@supabase/supabase-js';
+import { Injectable, inject, signal } from '@angular/core';
+import { SupabaseService } from './supabase';
 import { environment } from '../../environments/environment';
 import { DEFAULT_EVENT, WeddingEvent } from './event';
 
@@ -27,7 +27,7 @@ export class RsvpError extends Error {
 @Injectable({ providedIn: 'root' })
 export class WeddingService {
   private readonly api = environment.apiUrl.replace(/\/$/, '');
-  private supabase: SupabaseClient | null = null;
+  private readonly supabaseClient = inject(SupabaseService);
 
   readonly event = signal<WeddingEvent>(DEFAULT_EVENT);
 
@@ -70,13 +70,8 @@ export class WeddingService {
   }
 
   private async sendViaSupabase(payload: RsvpPayload): Promise<void> {
-    if (!this.supabase) {
-      const { createClient } = await import('@supabase/supabase-js');
-      this.supabase = createClient(environment.supabaseUrl, environment.supabaseKey, {
-        auth: { persistSession: false, autoRefreshToken: false },
-      });
-    }
-    const { error } = await this.supabase.from('save_the_date_rsvps').insert({
+    const supabase = await this.supabaseClient.get();
+    const { error } = await supabase.from('save_the_date_rsvps').insert({
       name: payload.name,
       email: payload.email,
       attending: payload.attending,
