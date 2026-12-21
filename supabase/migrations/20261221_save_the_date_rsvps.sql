@@ -19,12 +19,19 @@ alter table public.save_the_date_rsvps enable row level security;
 
 -- Los invitados (anon) solo pueden AÑADIR respuestas: nunca leerlas, editarlas ni borrarlas.
 -- Las respuestas se consultan desde el panel de Supabase (o con la service key).
-drop policy if exists "rsvp insert anon" on public.save_the_date_rsvps;
-create policy "rsvp insert anon"
-  on public.save_the_date_rsvps
-  for insert
-  to anon, authenticated
-  with check (true);
+do $$
+begin
+  if not exists (
+    select 1 from pg_policies
+    where schemaname = 'public' and tablename = 'save_the_date_rsvps' and policyname = 'rsvp insert anon'
+  ) then
+    create policy "rsvp insert anon"
+      on public.save_the_date_rsvps
+      for insert
+      to anon, authenticated
+      with check (true);
+  end if;
+end $$;
 
 grant insert on public.save_the_date_rsvps to anon, authenticated;
 
