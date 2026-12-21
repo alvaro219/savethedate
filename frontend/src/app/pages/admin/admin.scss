@@ -98,3 +98,9 @@
   .admin__head .caps { display: none; }
   .admin__user { margin-left: auto; }
 }
+
+.password {
+  position: relative;
+  input { padding-right: 5.5rem; }
+  .link { position: absolute; right: .8rem; top: 50%; translate: 0 -50%; font-size: .62rem; }
+}

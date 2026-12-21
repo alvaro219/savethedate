@@ -46,6 +46,7 @@ export class Admin implements OnDestroy {
   // login
   email = '';
   password = '';
+  readonly showPassword = signal(false);
 
   // filtros
   readonly filter = signal<Filter>('all');
@@ -103,11 +104,27 @@ export class Admin implements OnDestroy {
     const { data, error } = await sb.auth.signInWithPassword({ email: this.email.trim(), password: this.password });
     this.busy.set(false);
     if (error) {
-      this.error.set(/invalid/i.test(error.message) ? 'Email o contraseña incorrectos.' : error.message);
+      this.error.set(this.loginError(error));
+      console.warn('Login Supabase:', error.status, (error as { code?: string }).code, error.message);
       return;
     }
     this.password = '';
     await this.afterLogin(data.user.email ?? null);
+  }
+
+  private loginError(error: { message: string; status?: number; code?: string }): string {
+    switch (error.code) {
+      case 'invalid_credentials':
+        return 'Email o contraseña incorrectos.';
+      case 'email_not_confirmed':
+        return 'El usuario existe pero no está confirmado. En Supabase marca "Auto Confirm User" o confírmalo.';
+      case 'over_request_rate_limit':
+      case 'over_email_send_rate_limit':
+        return 'Demasiados intentos. Espera unos minutos.';
+      case 'email_provider_disabled':
+        return 'El acceso con email está desactivado en Supabase (Authentication → Sign In / Providers → Email).';
+    }
+    return `No se ha podido entrar: ${error.message}${error.code ? ' (' + error.code + ')' : ''}`;
   }
 
   async logout(): Promise<void> {
