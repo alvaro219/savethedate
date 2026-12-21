@@ -48,10 +48,13 @@ class SupabaseService
             throw new RuntimeException('Supabase no está configurado (SUPABASE_URL / SUPABASE_*_KEY).');
         }
 
-        return Http::baseUrl(rtrim($this->url, '/'))
+        $request = Http::baseUrl(rtrim($this->url, '/'))
             ->withHeaders(['apikey' => $this->key])
-            ->withToken($this->key)
             ->acceptJson()
             ->timeout(10);
+
+        // Las claves antiguas (anon/service_role) son JWT y van también como Bearer.
+        // Las nuevas (sb_publishable_… / sb_secret_…) solo en `apikey`: como Bearer se rechazan.
+        return str_starts_with($this->key, 'eyJ') ? $request->withToken($this->key) : $request;
     }
 }

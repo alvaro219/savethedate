@@ -33,7 +33,8 @@ class RsvpTest extends TestCase
         Http::assertSent(fn ($req) => str_ends_with($req->url(), '/rest/v1/save_the_date_rsvps')
             && $req['email'] === 'lucia@example.com'
             && $req['guests'] === 2
-            && $req->hasHeader('apikey', 'anon'));
+            && $req->hasHeader('apikey', 'anon')
+            && ! $req->hasHeader('Authorization'));
     }
 
     public function test_invalid_rsvp_is_rejected(): void

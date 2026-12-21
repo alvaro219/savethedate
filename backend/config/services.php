@@ -37,6 +37,7 @@ return [
 
     'supabase' => [
         'url' => env('SUPABASE_URL'),
+        // Clave pública: sb_publishable_… (o la anon key antigua, JWT)
         'anon_key' => env('SUPABASE_ANON_KEY'),
         // Opcional y SOLO en el servidor: nunca en el frontend ni en el repo.
         'service_key' => env('SUPABASE_SERVICE_KEY'),

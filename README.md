@@ -46,7 +46,7 @@ npm install
 npm start            # http://localhost:4200  (usa la API en http://localhost:8000/api)
 ```
 
-- Imagen de la invitación: `frontend/public/invitacion.png` (sustitúyela por una versión en alta resolución con el mismo nombre).
+- Imagen de la invitación: `frontend/public/invitacion.jpg` (generada desde el PDF original de `frontend/assets/` con `pdftoppm -jpeg -jpegopt quality=88 -scale-to-x 1240 -scale-to-y -1 -singlefile assets/STDBUENO_A6_300dpi.pdf public/invitacion`) y `frontend/public/save-the-date.pdf`.
 - Textos y lugares por defecto: `frontend/src/app/core/event.ts`.
 
 ## 3. API (Laravel)

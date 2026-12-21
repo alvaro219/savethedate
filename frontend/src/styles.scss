@@ -333,3 +333,5 @@ h2.script { font-size: clamp(2.8rem, 8vw, 4rem); }
 @media (max-width: 600px), (max-height: 700px) {
   .scroll-hint { display: none; }
 }
+
+.downloads { display: flex; justify-content: center; gap: 1.6rem; flex-wrap: wrap; margin: 0; }
