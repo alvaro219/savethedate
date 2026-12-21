@@ -105,8 +105,6 @@ h2.script { font-size: clamp(2.8rem, 8vw, 4rem); }
   background: var(--paper);
   border-radius: 6px;
   box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 30px 60px -30px rgba(47, 62, 85, .25);
-  outline: 1px solid var(--blue-soft);
-  outline-offset: -18px;
 }
 
 .hero__inner { position: relative; z-index: 1; }
@@ -326,7 +324,6 @@ h2.script { font-size: clamp(2.8rem, 8vw, 4rem); }
 
 @media (max-width: 480px) {
   body { font-size: 1.1rem; }
-  .frame { outline-offset: -12px; }
   .actions .btn { width: 100%; }
 }
 
