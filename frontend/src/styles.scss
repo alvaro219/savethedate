@@ -76,6 +76,12 @@ h2.script { font-size: clamp(2.8rem, 8vw, 4rem); }
 @container (min-width: 420px) {
   .lead--two span { white-space: nowrap; }
 }
+/* Móvil: la frase larga no cabe en una línea con un tamaño legible, así que el texto
+   se reparte en dos líneas equilibradas, con el tamaño justo para que sean dos. */
+@container (max-width: 419px) {
+  .lead--two { font-size: 4.6cqi; line-height: 1.55; text-wrap: balance; }
+  .lead--two span { display: inline; }
+}
 
 /* monograma de la invitación */
 .logo { display: block; width: clamp(64px, 13vw, 86px); height: auto; margin: 0 auto; }
@@ -154,6 +160,8 @@ h2.script { font-size: clamp(2.8rem, 8vw, 4rem); }
   margin: .2rem 0 0;
   line-height: 0;
   img { width: min(100%, 330px); height: auto; margin: 0 auto; display: block; }
+  /* en móvil, algo más pequeño (en pantallas grandes no cambia: ya lo limita 330px) */
+  @media (max-width: 600px) { img { width: min(80%, 330px); } }
 }
 
 .countdown {
