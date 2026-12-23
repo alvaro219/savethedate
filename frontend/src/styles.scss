@@ -110,7 +110,7 @@ h2.script { font-size: clamp(2.8rem, 8vw, 4rem); }
 }
 .intro.is-visible .intro__art { opacity: 1; transform: none; }
 .intro__text {
-  margin: 1.4rem 0 0;
+  margin: 0;
   font-family: var(--serif);        /* la misma letra que la cita de la tarjeta */
   font-style: italic;
   font-size: clamp(1.15rem, 2.6vw, 1.4rem);
