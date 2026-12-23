@@ -69,7 +69,6 @@
   border-radius: 3px;
   box-shadow: inset 0 0 0 6px #fffdf9, inset 0 0 0 7px rgba(169, 198, 228, .55), 0 -2px 12px rgba(47, 62, 85, .1);
   img { width: 20%; height: auto; }
-  &__line { width: 26%; height: 1px; background: var(--baby); }
 }
 
 svg { display: block; overflow: visible; }
@@ -112,20 +111,6 @@ svg { display: block; overflow: visible; }
   }
 }
 
-.names {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 75%;
-  z-index: 5;
-  text-align: center;
-  font-family: "Pinyon Script", var(--script);
-  font-size: clamp(1.3rem, 4.8vw, 2.3rem);
-  line-height: 1;
-  color: var(--blue-deep);
-  transition: opacity .35s;
-  .amp { margin: 0 -.15em; }
-}
 
 /* ---------- sello de lacre (pegado a la punta de la solapa) ---------- */
 .seal {
@@ -207,13 +192,12 @@ svg { display: block; overflow: visible; }
   gap: .7rem;
   transition: opacity .45s ease;
   img { width: 20%; height: auto; }
-  .letter__line { width: 26%; height: 1px; background: var(--baby); }
 }
 .sheet.is-full .sheet__content { opacity: 0; }
 
 /* ---------- apertura ---------- */
 :host(:not(.is-closed)) {
-  .names, .cta { opacity: 0; }
+  .cta { opacity: 0; }
   .seal { animation: seal-lift 1.25s ease .1s forwards; }
   .flap { animation: flap-open 1.25s cubic-bezier(.45, 0, .25, 1) .1s forwards; }
   .flap-shade { animation: shade 1.25s ease .1s forwards; }

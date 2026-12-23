@@ -29,7 +29,7 @@ type Stage = 'closed' | 'opening' | 'expanding' | 'leaving' | 'gone';
   template: `
     @if (stage() !== 'gone') {
       <div class="stage">
-        <button type="button" class="envelope" (click)="open()" [disabled]="stage() !== 'closed'" aria-label="Abrir la invitación">
+        <button type="button" class="envelope" (click)="open()" [disabled]="stage() !== 'closed'" [attr.aria-label]="'Abrir la invitación de ' + names()">
           <span class="back" aria-hidden="true"></span>
 
           <span #letter class="letter" aria-hidden="true">
@@ -55,8 +55,6 @@ type Stage = 'closed' | 'opening' | 'expanding' | 'leaving' | 'gone';
             <span class="seal"><ng-container *ngTemplateOutlet="sealArt" /></span>
           </span>
 
-          @let parts = names().split(' & ');
-          <span class="names">{{ parts[0] }} <span class="amp">&amp;</span> {{ parts[1] }}</span>
         </button>
 
         <p class="cta caps" aria-hidden="true">Toca el sello para abrir</p>
@@ -72,7 +70,6 @@ type Stage = 'closed' | 'opening' | 'expanding' | 'leaving' | 'gone';
 
     <ng-template #letterContent>
       <img src="img/monograma.webp" alt="" width="138" height="146" />
-      <span class="letter__line"></span>
     </ng-template>
 
     <ng-template #sealArt>
