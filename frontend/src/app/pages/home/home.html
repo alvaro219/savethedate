@@ -5,9 +5,7 @@
   <section class="intro" [class.is-visible]="opened()">
     <img class="intro__art" src="img/presentacion.webp" width="900" height="600"
          [alt]="event().couple.names + ': dos corazones unidos por un lazo con sus iniciales'" />
-    <a href="#portada" class="scroll-hint scroll-hint--static" aria-label="Seguir">
-      <span></span>
-    </a>
+    <p class="intro__text">Un amor como el nuestro merece ser celebrado</p>
   </section>
 
   <!-- ======= Portada ======= -->
@@ -28,16 +26,20 @@
 
         <app-flourish kind="divider" />
 
-        <p class="lead">Un amor como el nuestro merece ser celebrado<br />y queremos celebrarlo con vosotros.<br />La invitación formal llegará más adelante.</p>
+        <p class="lead lead--two">
+          <span>Queremos dedicarle un día al amor que nos tenemos desde hace diez años,</span>
+          <span>y queremos compartirlo con vosotros.</span>
+        </p>
 
         <app-countdown [target]="event().date" />
+
+        <p class="lead lead--note">La invitación formal llegará más adelante.</p>
       </div>
     </div>
   </header>
 
   <!-- ======= Invitación ======= -->
   <section id="invitacion" class="section" appReveal>
-    <p class="caps eyebrow">Nuestra invitación</p>
     <h2 class="script">Apunta la fecha</h2>
     <figure class="card-image">
       <img src="invitacion.jpg" width="1240" height="1748" alt="Save the Date de {{ event().couple.names }}: {{ event().date_label }}, {{ event().venues[0].name }} y {{ event().venues[1].name }}." loading="lazy" />
@@ -48,15 +50,8 @@
     </p>
   </section>
 
-  <!-- ======= Calendario ======= -->
-  <section id="calendario" class="section section--tint" appReveal>
-    <p class="caps eyebrow">El gran día</p>
-    <h2 class="script">Apunta el día</h2>
-    <app-wedding-calendar [event]="event()" />
-  </section>
-
   <!-- ======= Dónde ======= -->
-  <section class="section" appReveal>
+  <section class="section section--tint" appReveal>
     <h2 class="script">Dónde</h2>
     <div class="venues">
       @for (v of event().venues; track v.type) {
@@ -70,6 +65,13 @@
         </article>
       }
     </div>
+  </section>
+
+  <!-- ======= Calendario ======= -->
+  <section id="calendario" class="section" appReveal>
+    <p class="caps eyebrow">El gran día</p>
+    <h2 class="script">Apunta el día</h2>
+    <app-wedding-calendar [event]="event()" />
   </section>
 
   <footer class="footer">

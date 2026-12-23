@@ -62,8 +62,20 @@ img { max-width: 100%; height: auto; display: block; }
 
 h2.script { font-size: clamp(2.8rem, 8vw, 4rem); }
 
-.lead { color: var(--muted); font-size: 1.25rem; font-style: italic; margin: 0 auto 1.6rem; max-width: 34rem; }
+.lead { color: var(--muted); font-size: 1.25rem; font-style: italic; margin: 0 auto 1.6rem; max-width: 34rem; text-wrap: balance; }
 .lead.narrow { max-width: 28rem; }
+.lead--note { font-size: 1.05rem; margin: 1.6rem auto 0; }
+/* Dos líneas exactas: el tamaño se ajusta al ancho de la tarjeta (unidades de contenedor)
+   para que la frase larga quepa en una línea; solo en pantallas muy estrechas, donde
+   quedaría ilegible, se permite partirla. */
+.lead--two {
+  max-width: none;
+  font-size: max(15px, min(1.12rem, 3.6cqi));
+  span { display: block; }
+}
+@container (min-width: 420px) {
+  .lead--two span { white-space: nowrap; }
+}
 
 /* monograma de la invitación */
 .logo { display: block; width: clamp(64px, 13vw, 86px); height: auto; margin: 0 auto; }
@@ -86,7 +98,8 @@ h2.script { font-size: clamp(2.8rem, 8vw, 4rem); }
   min-height: 100svh;
   display: grid;
   place-items: center;
-  padding: 2rem 1.25rem 4.5rem;
+  align-content: center;
+  padding: 2rem 1.25rem 3rem;
 }
 .intro__art {
   width: min(90vw, 640px, 120svh);
@@ -96,7 +109,20 @@ h2.script { font-size: clamp(2.8rem, 8vw, 4rem); }
   transition: opacity 1.6s ease .2s, transform 1.8s cubic-bezier(.2,.7,.2,1) .2s;
 }
 .intro.is-visible .intro__art { opacity: 1; transform: none; }
-.scroll-hint--static { bottom: 1.4rem; }
+.intro__text {
+  margin: 1.4rem 0 0;
+  font-family: var(--serif);        /* la misma letra que la cita de la tarjeta */
+  font-style: italic;
+  font-size: clamp(1.15rem, 2.6vw, 1.4rem);
+  line-height: 1.5;
+  color: var(--blue-deep);
+  text-align: center;
+  text-wrap: balance;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 1.4s ease 1.1s, transform 1.4s ease 1.1s;   /* aparece después de los corazones */
+}
+.intro.is-visible .intro__text { opacity: 1; transform: none; }
 
 /* ---------- portada ---------- */
 .hero {
@@ -120,7 +146,7 @@ h2.script { font-size: clamp(2.8rem, 8vw, 4rem); }
   box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 30px 60px -30px rgba(47, 62, 85, .25);
 }
 
-.hero__inner { position: relative; z-index: 1; }
+.hero__inner { position: relative; z-index: 1; width: 100%; container-type: inline-size; }
 
 .date { margin: 1rem 0 .4rem; font-size: .9rem; }
 
@@ -144,23 +170,6 @@ h2.script { font-size: clamp(2.8rem, 8vw, 4rem); }
 .countdown-done { font-family: var(--script); color: var(--gold); font-size: 2.2rem; }
 
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; }
-
-.scroll-hint {
-  position: absolute;
-  bottom: .6rem;
-  left: 50%;
-  translate: -50% 0;
-  width: 26px; height: 42px;
-  border: 1px solid var(--blue);
-  border-radius: 14px;
-  opacity: .6;
-  span {
-    position: absolute; left: 50%; top: 8px; width: 3px; height: 8px; margin-left: -1.5px;
-    border-radius: 2px; background: var(--blue);
-    animation: scroll 1.8s ease-in-out infinite;
-  }
-}
-@keyframes scroll { 0% { opacity: 0; transform: translateY(0); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
 
 /* ---------- botones y enlaces ---------- */
 .btn {
@@ -331,8 +340,8 @@ h2.script { font-size: clamp(2.8rem, 8vw, 4rem); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal > *, .reveal.is-visible > *, .scroll-hint span { animation: none; opacity: 1; }
-  .reveal-on-scroll:not(.reveal), .intro__art { opacity: 1; transform: none; transition: none; }
+  .reveal > *, .reveal.is-visible > * { animation: none; opacity: 1; }
+  .reveal-on-scroll:not(.reveal), .intro__art, .intro__text { opacity: 1; transform: none; transition: none; }
 }
 
 @media (max-width: 480px) {
@@ -340,9 +349,5 @@ h2.script { font-size: clamp(2.8rem, 8vw, 4rem); }
   .actions .btn { width: 100%; }
 }
 
-@media (max-width: 600px), (max-height: 700px) {
-  .scroll-hint { display: none; }
-  .scroll-hint.scroll-hint--static { display: block; }
-}
 
 .downloads { display: flex; justify-content: center; gap: 1.6rem; flex-wrap: wrap; margin: 0; }
