@@ -68,19 +68,22 @@ h2.script { font-size: clamp(2.8rem, 8vw, 4rem); }
 /* Dos líneas exactas: el tamaño se ajusta al ancho de la tarjeta (unidades de contenedor)
    para que la frase larga quepa en una línea; solo en pantallas muy estrechas, donde
    quedaría ilegible, se permite partirla. */
+/* Texto de la tarjeta en dos líneas exactas, con el corte puesto a mano:
+   - pantallas anchas: «…que nos tenemos desde hace diez años, / y queremos compartirlo…»
+   - móvil:            «…que nos tenemos / desde hace diez años, y queremos compartirlo…»
+   El tamaño se ajusta al ancho de la tarjeta para que cada línea quepa entera. */
 .lead--two {
   max-width: none;
+  white-space: nowrap;
   font-size: max(15px, min(1.12rem, 3.6cqi));
-  span { display: block; }
+  /* el salto va al principio de la línea siguiente: así el espacio queda al final de la
+     anterior (donde no cuenta) y la segunda línea queda bien centrada */
+  .t3::before { content: "\A"; white-space: pre; }
 }
-@container (min-width: 420px) {
-  .lead--two span { white-space: nowrap; }
-}
-/* Móvil: la frase larga no cabe en una línea con un tamaño legible, así que el texto
-   se reparte en dos líneas equilibradas, con el tamaño justo para que sean dos. */
 @container (max-width: 419px) {
-  .lead--two { font-size: 4.6cqi; line-height: 1.55; text-wrap: balance; }
-  .lead--two span { display: inline; }
+  .lead--two { font-size: 4.55cqi; line-height: 1.55; }
+  .lead--two .t2::before { content: "\A"; white-space: pre; }
+  .lead--two .t3::before { content: none; }
 }
 
 /* monograma de la invitación */
