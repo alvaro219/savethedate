@@ -17,7 +17,8 @@
       <app-flourish kind="corner" class="c-br" />
 
       <div class="hero__inner reveal" appReveal>
-        <img class="logo" src="img/monograma.webp" width="138" height="146" [alt]="event().couple.initials" />
+        @let names = event().couple.names.split(' & ');
+        <p class="couple-names">{{ names[0] }} <span class="amp">&amp;</span> {{ names[1] }}</p>
         <p class="caps date">{{ event().date_label }}</p>
 
         <h1 class="title">

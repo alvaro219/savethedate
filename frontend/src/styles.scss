@@ -86,6 +86,20 @@ h2.script { font-size: clamp(2.8rem, 8vw, 4rem); }
 /* monograma de la invitación */
 .logo { display: block; width: clamp(64px, 13vw, 86px); height: auto; margin: 0 auto; }
 .logo--small { width: 58px; margin: .4rem auto .5rem; }
+/* nombres en la tarjeta: la letra caligráfica elegida (Pinyon Script), en dorado */
+.couple-names {
+  margin: 0;
+  font-family: "Pinyon Script", var(--script);
+  font-size: clamp(1.7rem, 6.4vw, 2.5rem);
+  line-height: 1.25;
+  color: #a87a24;
+  background: linear-gradient(100deg, #855c12 0%, #c0923a 30%, #9e7224 55%, #c99f4c 78%, #855c12 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding: .05em .15em .15em;
+  .amp { margin: 0 -.15em; }
+}
 
 /* ---------- adornos ---------- */
 .flourish { display: block; color: var(--blue); }
