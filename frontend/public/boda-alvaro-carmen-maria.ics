@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Alvaro y Carmen Maria//Save the Date//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Boda Álvaro & Carmen María
+BEGIN:VEVENT
+UID:boda-alvaro-carmen-maria-20281014@alvaro219.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20281014
+DTEND;VALUE=DATE:20281015
+SUMMARY:Boda de Álvaro & Carmen María
+DESCRIPTION:Save the Date. La invitación formal llegará más adelante.\nh
+ ttps://alvaro219.github.io/savethedate/
+LOCATION:Iglesia San Martín Obispo · Restaurante Rosarito
+URL:https://alvaro219.github.io/savethedate/
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Boda de Álvaro & Carmen María
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -6,8 +6,8 @@
 */
 return [
     'couple' => [
-        'initials' => env('WEDDING_INITIALS', 'A & C'),
-        'names' => env('WEDDING_NAMES', 'A & C'),
+        'initials' => env('WEDDING_INITIALS', 'Á & C'),
+        'names' => env('WEDDING_NAMES', 'Álvaro & Carmen María'),
     ],
     'date' => env('WEDDING_DATE', '2028-10-14T12:00:00+02:00'),
     'date_label' => env('WEDDING_DATE_LABEL', '14 de octubre de 2028'),

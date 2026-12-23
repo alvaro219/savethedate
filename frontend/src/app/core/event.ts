@@ -16,7 +16,7 @@ export interface WeddingEvent {
 
 /** Datos por defecto (los mismos que sirve la API Laravel en GET /api/event). */
 export const DEFAULT_EVENT: WeddingEvent = {
-  couple: { initials: 'A & C', names: 'A & C' },
+  couple: { initials: 'Á & C', names: 'Álvaro & Carmen María' },
   date: '2028-10-14T12:00:00+02:00',
   date_label: '14 de octubre de 2028',
   rsvp_open: true,

@@ -65,14 +65,9 @@ h2.script { font-size: clamp(2.8rem, 8vw, 4rem); }
 .lead { color: var(--muted); font-size: 1.25rem; font-style: italic; margin: 0 auto 1.6rem; max-width: 34rem; }
 .lead.narrow { max-width: 28rem; }
 
-.monogram {
-  font-family: var(--script);
-  font-size: 3.2rem;
-  color: var(--gold);
-  margin: 0;
-  line-height: 1;
-}
-.monogram--small { font-size: 2.4rem; margin-top: .6rem; }
+/* monograma de la invitación */
+.logo { display: block; width: clamp(64px, 13vw, 86px); height: auto; margin: 0 auto; }
+.logo--small { width: 58px; margin: .4rem auto .5rem; }
 
 /* ---------- adornos ---------- */
 .flourish { display: block; color: var(--blue); }
@@ -84,6 +79,24 @@ h2.script { font-size: clamp(2.8rem, 8vw, 4rem); }
 .c-tr { top: 6px; right: 6px; transform: scaleX(-1); }
 .c-bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
 .c-br { bottom: 6px; right: 6px; transform: scale(-1, -1); }
+
+/* ---------- presentación ---------- */
+.intro {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1.25rem 4.5rem;
+}
+.intro__art {
+  width: min(90vw, 640px, 120svh);
+  height: auto;
+  opacity: 0;
+  transform: scale(.94) translateY(10px);
+  transition: opacity 1.6s ease .2s, transform 1.8s cubic-bezier(.2,.7,.2,1) .2s;
+}
+.intro.is-visible .intro__art { opacity: 1; transform: none; }
+.scroll-hint--static { bottom: 1.4rem; }
 
 /* ---------- portada ---------- */
 .hero {
@@ -112,15 +125,9 @@ h2.script { font-size: clamp(2.8rem, 8vw, 4rem); }
 .date { margin: 1rem 0 .4rem; font-size: .9rem; }
 
 .title {
-  font-size: clamp(4.2rem, 15vw, 5.8rem);
-  margin: 0 0 .1em;
-  padding: .22em .2em .05em;
-  line-height: 1.05;
-  background: linear-gradient(170deg, var(--gold-light), var(--gold) 55%, #8b6a2e);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  span { display: block; font-size: .62em; margin: -.12em 0 -.18em; padding-left: .5em; }
+  margin: .2rem 0 0;
+  line-height: 0;
+  img { width: min(100%, 330px); height: auto; margin: 0 auto; display: block; }
 }
 
 .countdown {
@@ -233,7 +240,7 @@ h2.script { font-size: clamp(2.8rem, 8vw, 4rem); }
   border: 1px solid var(--blue-soft);
   border-radius: 180px 180px 8px 8px;
   padding: 2.6rem 1.5rem 2rem;
-  &__icon { display: block; width: 46px; margin: 0 auto .8rem; color: var(--blue); }
+  &__icon { display: block; width: auto; height: 82px; max-width: 100%; margin: 0 auto .9rem; object-fit: contain; }
   &__title { font-size: .7rem; color: var(--gold); }
   &__name { font-family: var(--caps); font-weight: 500; font-size: 1.05rem; letter-spacing: .08em; color: var(--blue-deep); margin: .5rem 0 .2rem; }
   &__time { color: var(--muted); font-style: italic; margin: 0 0 1.2rem; }
@@ -308,7 +315,12 @@ h2.script { font-size: clamp(2.8rem, 8vw, 4rem); }
 .footer { text-align: center; padding: 3rem 1rem 4rem; }
 
 /* ---------- animación de entrada ---------- */
-.reveal > * { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+/* secciones: aparecen al llegar a ellas */
+.reveal-on-scroll:not(.reveal) { opacity: 0; transform: translateY(28px); transition: opacity 1s ease, transform 1s cubic-bezier(.2,.7,.2,1); }
+.reveal-on-scroll.is-visible:not(.reveal) { opacity: 1; transform: none; }
+/* tarjeta principal: sus elementos aparecen escalonados */
+.reveal > * { opacity: 0; }
+.reveal.is-visible > * { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
 .reveal > *:nth-child(2) { animation-delay: .1s; }
 .reveal > *:nth-child(3) { animation-delay: .2s; }
 .reveal > *:nth-child(4) { animation-delay: .35s; }
@@ -319,7 +331,8 @@ h2.script { font-size: clamp(2.8rem, 8vw, 4rem); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal > *, .scroll-hint span { animation: none; }
+  .reveal > *, .reveal.is-visible > *, .scroll-hint span { animation: none; opacity: 1; }
+  .reveal-on-scroll:not(.reveal), .intro__art { opacity: 1; transform: none; transition: none; }
 }
 
 @media (max-width: 480px) {
@@ -329,6 +342,7 @@ h2.script { font-size: clamp(2.8rem, 8vw, 4rem); }
 
 @media (max-width: 600px), (max-height: 700px) {
   .scroll-hint { display: none; }
+  .scroll-hint.scroll-hint--static { display: block; }
 }
 
 .downloads { display: flex; justify-content: center; gap: 1.6rem; flex-wrap: wrap; margin: 0; }

@@ -1,33 +1,28 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { Countdown } from '../../components/countdown';
+import { Envelope } from '../../components/envelope';
 import { Flourish } from '../../components/flourish';
+import { Reveal } from '../../components/reveal';
 import { RsvpForm } from '../../components/rsvp-form';
-import { downloadIcs, googleCalendarUrl } from '../../core/calendar';
+import { WeddingCalendar } from '../../components/wedding-calendar';
 import { mapsUrl } from '../../core/event';
 import { WeddingService } from '../../core/wedding.service';
 
 @Component({
   selector: 'app-home',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Countdown, Flourish, RsvpForm],
+  imports: [Countdown, Envelope, Flourish, Reveal, RsvpForm, WeddingCalendar],
   templateUrl: './home.html',
 })
 export class Home {
   private readonly wedding = inject(WeddingService);
 
   readonly event = this.wedding.event;
-  readonly googleUrl = computed(() => googleCalendarUrl(this.event()));
-  readonly shortDate = computed(() => {
-    const [y, m, d] = this.event().date.slice(0, 10).split('-');
-    return `${d} · ${m} · ${y}`;
-  });
+  /** El sobre se ha abierto (o ya se abrió en esta sesión). */
+  readonly opened = signal(false);
   readonly mapsUrl = mapsUrl;
 
   constructor() {
     this.wedding.loadEvent();
-  }
-
-  addToCalendar(): void {
-    downloadIcs(this.event());
   }
 }
