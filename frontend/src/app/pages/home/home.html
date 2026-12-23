@@ -28,14 +28,9 @@
 
         <app-flourish kind="divider" />
 
-        <p class="lead">Nos casamos y queremos que estés con nosotros.<br />La invitación formal llegará más adelante.</p>
+        <p class="lead">Un amor como el nuestro merece ser celebrado<br />y queremos celebrarlo con vosotros.<br />La invitación formal llegará más adelante.</p>
 
         <app-countdown [target]="event().date" />
-
-        <div class="actions">
-          <a class="btn btn--solid" href="#calendario">Añadir al calendario</a>
-          <a class="btn" href="#rsvp">Confirmar asistencia</a>
-        </div>
       </div>
     </div>
   </header>
@@ -76,16 +71,6 @@
       }
     </div>
   </section>
-
-  <!-- ======= Respuesta ======= -->
-  @if (event().rsvp_open) {
-    <section id="rsvp" class="section" appReveal>
-      <p class="caps eyebrow">Cuéntanos</p>
-      <h2 class="script">¿Nos acompañarás?</h2>
-      <p class="lead narrow">Aún queda mucho, pero nos ayudaría saber si podemos contar contigo.</p>
-      <app-rsvp-form />
-    </section>
-  }
 
   <footer class="footer">
     <app-flourish kind="divider" />
