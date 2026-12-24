@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="360" height="360" viewBox="0 0 360 360">
+  <!-- Estampado delicado: ramitas de nomeolvides, lacitos azules y puntitos sueltos sobre crema.
+       Todos los elementos quedan lejos de los bordes, así que la repetición no se nota. -->
+  <defs>
+    <style>
+      .stem { fill: none; stroke: #8da068; stroke-width: 1.3; stroke-linecap: round; }
+      .leaf { fill: #9fb27c; }
+      .vein { fill: none; stroke: #7d9257; stroke-width: .6; stroke-linecap: round; }
+      .pet  { fill: #86a8dc; }
+      .pet2 { fill: #a6c0ea; }
+      .eye  { fill: #f3d784; }
+      .ring { fill: #fdfbf3; }
+      .bud  { fill: #9db6e2; }
+      .bow  { fill: none; stroke: #b3c6e6; stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
+      .dot  { fill: #b7c8e4; }
+    </style>
+
+    <!-- flor de nomeolvides: cinco pétalos redondos, anillo claro y centro amarillo -->
+    <g id="fmn">
+      <circle class="pet" cx="0" cy="-3.1" r="2.5"/>
+      <circle class="pet" cx="2.95" cy="-.95" r="2.5"/>
+      <circle class="pet" cx="1.8" cy="2.5" r="2.5"/>
+      <circle class="pet" cx="-1.8" cy="2.5" r="2.5"/>
+      <circle class="pet" cx="-2.95" cy="-.95" r="2.5"/>
+      <circle class="pet2" cx="-.6" cy="-1" r="1.6" opacity=".55"/>
+      <circle class="ring" r="1.35"/>
+      <circle class="eye" r=".8"/>
+    </g>
+
+    <path id="lf" d="M0 0 C3 -4 10 -5 15 -1 C10 3 4 3 0 0Z"/>
+
+    <!-- ramita: tallo curvo, dos hojas, tres o cuatro flores y un par de capullos -->
+    <g id="sprig">
+      <path class="stem" d="M0 0 C1 -14 4 -28 11 -42"/>
+      <path class="stem" d="M6 -30 C2 -36 -1 -40 -2 -46" stroke-width="1"/>
+      <path class="stem" d="M9 -37 C13 -41 16 -43 19 -44" stroke-width="1"/>
+      <use xlink:href="#lf" class="leaf" transform="translate(2 -10) rotate(-28)"/>
+      <path class="vein" d="M3 -10.5 L13 -16"/>
+      <use xlink:href="#lf" class="leaf" transform="translate(3 -18) rotate(205) scale(.85)"/>
+      <path class="vein" d="M2 -18.5 L-8 -22"/>
+      <use xlink:href="#fmn" transform="translate(11 -45)"/>
+      <use xlink:href="#fmn" transform="translate(-2 -49) scale(.9)"/>
+      <use xlink:href="#fmn" transform="translate(20 -46) scale(.85)"/>
+      <use xlink:href="#fmn" transform="translate(5 -36) scale(.7)"/>
+      <circle class="bud" cx="15" cy="-52" r="1.6"/>
+      <circle class="bud" cx="3" cy="-55" r="1.4"/>
+      <circle class="bud" cx="-6" cy="-43" r="1.2"/>
+    </g>
+
+    <!-- lacito de trazo fino -->
+    <g id="bow">
+      <path class="bow" d="M0 0 C-4 -5 -11 -7 -11 -2 C-11 3 -4 2 0 0 Z"/>
+      <path class="bow" d="M0 0 C4 -5 11 -7 11 -2 C11 3 4 2 0 0 Z"/>
+      <path class="bow" d="M-.5 .5 C-2 5 -4 9 -6 13"/>
+      <path class="bow" d="M.5 .5 C2 5 4 9 6 13"/>
+      <circle cx="0" cy="0" r="1.3" fill="#b3c6e6"/>
+    </g>
+  </defs>
+
+  <!-- ramitas (posición, giro y tamaño variados para que parezca disperso) -->
+  <use xlink:href="#sprig" transform="translate(52 112) rotate(14)"/>
+  <use xlink:href="#sprig" transform="translate(236 92) rotate(-6) scale(.95)"/>
+  <use xlink:href="#sprig" transform="translate(158 238) rotate(24) scale(1.05)"/>
+  <use xlink:href="#sprig" transform="translate(300 300) rotate(-18) scale(.9)"/>
+  <use xlink:href="#sprig" transform="translate(70 330) rotate(-30) scale(.85)"/>
+
+  <!-- lacitos -->
+  <use xlink:href="#bow" transform="translate(140 52) rotate(-8)"/>
+  <use xlink:href="#bow" transform="translate(318 168) rotate(10)"/>
+  <use xlink:href="#bow" transform="translate(36 214) rotate(6)"/>
+  <use xlink:href="#bow" transform="translate(236 300) rotate(-12) scale(.9)"/>
+
+  <!-- puntitos -->
+  <g class="dot">
+    <circle cx="96" cy="30" r="1.8"/><circle cx="296" cy="40" r="1.6"/>
+    <circle cx="190" cy="138" r="1.7"/><circle cx="18" cy="148" r="1.5"/>
+    <circle cx="270" cy="216" r="1.8"/><circle cx="110" cy="182" r="1.5"/>
+    <circle cx="214" cy="344" r="1.6"/><circle cx="342" cy="250" r="1.5"/>
+    <circle cx="128" cy="300" r="1.7"/><circle cx="330" cy="96" r="1.4"/>
+  </g>
+</svg>

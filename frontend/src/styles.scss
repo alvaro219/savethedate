@@ -178,7 +178,7 @@ h2.script { font-size: clamp(2.8rem, 8vw, 4rem); }
   line-height: 0;
   img { width: min(100%, 330px); height: auto; margin: 0 auto; display: block; }
   /* en móvil, algo más pequeño (en pantallas grandes no cambia: ya lo limita 330px) */
-  @media (max-width: 600px) { img { width: min(80%, 330px); } }
+  @media (max-width: 600px) { img { width: min(64%, 330px); } }
 }
 
 .countdown {
